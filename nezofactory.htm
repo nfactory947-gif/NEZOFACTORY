@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nezo Factory · industrial exclusive</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo, .btn, .nav-links a {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        :root {
+            --black: #000000;
+            --black-soft: #0e0e0e;
+            --yellow: #f5c542;
+            --yellow-dark: #e0b235;
+            --gray-dark: #1f1f1f;
+            --gray-medium: #2c2c2c;
+            --text-light: #eaeaea;
+            --border-dim: #2e2e2e;
+            --card-bg: #1a1a1a;
+        }
+
+        /* navbar */
+        .navbar {
+            background-color: var(--black);
+            padding: 1rem 0;
+            border-bottom: 1px solid #2a2a2a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--yellow);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--yellow);
+        }
+
+        .btn-wa-header {
+            background-color: var(--yellow);
+            color: var(--black);
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-wa-header i {
+            font-size: 1.2rem;
+        }
+
+        .btn-wa-header:hover {
+            background-color: #ffd966;
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(245, 197, 66, 0.15);
+        }
+
+        /* buttons generic */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--yellow);
+            color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background-color: #ffd966;
+            box-shadow: 0 8px 18px rgba(245, 197, 66, 0.25);
+        }
+
+        .btn-outline {
+            border: 1px solid #aaa;
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        /* main content sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .bg-black-soft {
+            background-color: var(--black-soft);
+        }
+
+        .bg-deep {
+            background-color: #0c0c0c;
+        }
+
+        /* hero */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .yellow-highlight {
+            color: var(--yellow);
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .stats-inline {
+            display: flex;
+            gap: 2.5rem;
+            margin: 2.5rem 0 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--yellow);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            background-color: #1a1a1a;
+            border-radius: 24px;
+            height: 380px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23222222"/><path d="M20 40 L40 20 L60 40 L40 60 Z" fill="%23f5c542" opacity="0.2"/><circle cx="70" cy="70" r="12" fill="%23f5c542" opacity="0.15"/><path d="M10 85 L30 70 L50 85 L30 95 Z" fill="%23f5c542" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            box-shadow: inset 0 -50px 40px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        .hero-visual::after {
+            content: "⚡ detail industrial · close-up jersey";
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--yellow);
+        }
+
+        /* social proof */
+        .testi {
+            font-size: 1.5rem;
+            font-style: italic;
+            font-weight: 300;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            text-align: center;
+        }
+
+        .testi-author {
+            color: var(--yellow);
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .client-logos {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            filter: grayscale(1) brightness(1.5);
+            opacity: 0.7;
+            font-weight: 600;
+            color: #aaa;
+            font-size: 1.2rem;
+        }
+
+        .client-logos span {
+            background: #222;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #3a3a3a;
+        }
+
+        /* timeline */
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            color: #aaa;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .timeline-step {
+            flex: 1 1 150px;
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: #1d1d1d;
+            border-radius: 28px;
+            border: 1px solid #333;
+            transition: all 0.2s;
+        }
+
+        .timeline-step:hover {
+            border-color: var(--yellow);
+            background-color: #262626;
+        }
+
+        .timeline-step i {
+            font-size: 2.8rem;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-step p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            background-color: #222;
+            aspect-ratio: 1 / 1.2;
+            border-radius: 24px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #3a3a3a;
+            transition: transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--yellow);
+        }
+
+        .gallery-item .overlay {
+            background: rgba(0,0,0,0.7);
+            padding: 1rem;
+            border-radius: 16px;
+            backdrop-filter: blur(4px);
+            border-left: 4px solid var(--yellow);
+        }
+
+        /* tabs katalog */
+        .category-tabs {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0 2.5rem;
+            border-bottom: 1px solid #2c2c2c;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            padding: 0.8rem 2rem;
+            border-radius: 40px 40px 0 0;
+            font-weight: 600;
+            color: #aaa;
+            border: 1px solid #333;
+            border-bottom: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            background-color: #1a1a1a;
+        }
+
+        .tab-btn i {
+            color: var(--yellow);
+            font-size: 1.2rem;
+        }
+
+        .tab-btn.active {
+            background: var(--yellow);
+            color: #111;
+            border-color: var(--yellow);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active i {
+            color: #111;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active-tab {
+            display: block;
+        }
+
+        /* product grid & card */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            border: 1px solid var(--border-dim);
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--yellow);
+            box-shadow: 0 20px 30px -10px rgba(245, 197, 66, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background-color: #262626;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 1rem;
+        }
+
+        .product-image .photo-badge {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            color: var(--yellow);
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            border: 1px solid var(--yellow);
+        }
+
+        .product-content {
+            padding: 1.5rem 1.2rem 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-category {
+            color: var(--yellow);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-description {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .size-chart {
+            background: #2a2a2a;
+            border-radius: 20px;
+            padding: 0.8rem;
+            margin: 0.8rem 0 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            font-size: 0.8rem;
+            border: 1px solid #3a3a3a;
+        }
+
+        .size-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #ccc;
+        }
+
+        .size-label {
+            font-weight: 600;
+            color: var(--yellow);
+            font-size: 0.9rem;
+        }
+
+        .btn-wa-card {
+            background-color: var(--yellow);
+            color: #111;
+            border: none;
+            border-radius: 40px;
+            padding: 0.9rem 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            text-decoration: none;
+        }
+
+        .btn-wa-card:hover {
+            background-color: #ffd966;
+            transform: scale(1.02);
+        }
+
+        /* background patterns untuk dummy gambar */
+        .img-pattern-1 { background-image: linear-gradient(125deg, #1e2b2e, #0e1a1c), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40"><path d="M0 0 L40 40 M40 0 L0 40" stroke="%23f5c542" stroke-width="0.6" opacity="0.4"/></svg>');background-blend-mode: overlay; }
+        .img-pattern-2 { background-image: linear-gradient(145deg, #2b2b2b, #1a1a1a), radial-gradient(circle at 30% 30%, #f5c54220, transparent 40%); }
+        .img-pattern-3 { background-image: linear-gradient(165deg, #1f2a24, #142018), repeating-linear-gradient(45deg, #f5c54210 0px, #f5c54210 10px, transparent 10px, transparent 20px); }
+        .img-pattern-4 { background: #1e1e1e radial-gradient(circle at 70% 20%, #f5c54230, transparent 50%); }
+        .img-pattern-5 { background: #202020 repeating-linear-gradient(0deg, #f5c54208 0px, #f5c54208 2px, transparent 2px, transparent 8px); }
+        .img-pattern-6 { background: linear-gradient(45deg, #1f2b2b, #0f1f1f), repeating-linear-gradient(90deg, #f5c54220 0px, #f5c54220 2px, transparent 2px, transparent 12px); }
+        .img-pattern-7 { background: #262626 radial-gradient(ellipse at 80% 40%, #f5c54240, transparent 50%); }
+        .img-pattern-8 { background: #1a1a1a repeating-radial-gradient(circle at 20% 30%, #f5c54210 0px, #f5c54210 4px, transparent 4px, transparent 10px); }
+        .img-pattern-9 { background: linear-gradient(145deg, #1d2b2b, #121f1f), url('data:image/svg+xml;utf8,<svg width="30" height="30" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path d="M15 0 L30 15 L15 30 L0 15 Z" fill="%23f5c542" opacity="0.15"/></svg>'); }
+        .img-pattern-10 { background: #242424 radial-gradient(circle at 10% 90%, #f5c54225, transparent 60%); }
+
+        /* step by step cara order */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 4rem 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            background: #151515;
+            border-radius: 60px 20px 20px 60px;
+            border: 1px solid #2c2c2c;
+            padding: 1.8rem 2rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-item:hover {
+            border-color: var(--yellow);
+            background: #1d1d1d;
+            transform: translateX(8px);
+        }
+
+        .step-number {
+            background: var(--yellow);
+            color: #111;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 4px #2a2a2a;
+        }
+
+        .step-content h3 {
+            font-size: 1.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content p {
+            color: #aaa;
+            font-size: 1.1rem;
+            max-width: 700px;
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            color: var(--yellow);
+            opacity: 0.4;
+            margin-left: auto;
+            padding-left: 1rem;
+        }
+
+        /* info grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .info-card {
+            background: #1a1a1a;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            border: 1px solid #2e2e2e;
+            transition: 0.2s;
+        }
+
+        .info-card:hover {
+            border-color: var(--yellow);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--yellow);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            color: #b0b0b0;
+        }
+
+        .info-card li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card li i {
+            font-size: 1rem;
+            color: var(--yellow);
+            margin: 0;
+        }
+
+        /* promo grid */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .promo-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            border: 1px solid var(--border-dim);
+            padding: 2rem 1.8rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-6px);
+        }
+
+        .promo-card .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--yellow);
+            color: #111;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .promo-icon {
+            font-size: 3rem;
+            color: var(--yellow);
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .promo-card .price-tag {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--yellow);
+            margin: 1.2rem 0;
+        }
+
+        .promo-card .price-tag small {
+            font-size: 1rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .promo-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .promo-card li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #bbb;
+        }
+
+        .promo-card li i {
+            color: var(--yellow);
+            font-size: 1rem;
+        }
+
+        /* kalkulator */
+        .calculator {
+            background: #1a1a1a;
+            border-radius: 48px;
+            padding: 2.5rem;
+            border: 1px solid #3a3a3a;
+            margin: 4rem 0;
+        }
+
+        .calc-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .calc-title i {
+            color: var(--yellow);
+        }
+
+        .calc-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .calc-input {
+            flex: 1 1 250px;
+        }
+
+        .calc-input label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .calc-input input {
+            width: 100%;
+            background: #252525;
+            border: 1px solid #444;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .calc-input input:focus {
+            border-color: var(--yellow);
+        }
+
+        .calc-result {
+            flex: 1 1 250px;
+            background: #252525;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            border: 1px solid var(--yellow);
+        }
+
+        .calc-result .label {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .calc-result .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--yellow);
+            word-break: break-word;
+        }
+
+        .btn-calc-reset {
+            background: #2e2e2e;
+            border: 1px solid #555;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            margin-left: auto;
+        }
+
+        .btn-calc-reset:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        /* cta */
+        .btn-wa-giant {
+            background-color: var(--yellow);
+            color: var(--black);
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-wa-giant i {
+            font-size: 2rem;
+        }
+
+        .btn-wa-giant:hover {
+            background-color: #ffd966;
+            box-shadow: 0 20px 30px rgba(245, 197, 66, 0.2);
+        }
+
+        .contact-meta {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 32px;
+            border: 1px solid #333;
+        }
+
+        .footer {
+            background-color: #050505;
+            padding: 2rem 0;
+            color: #777;
+            border-top: 1px solid #222;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 0.8rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb a {
+            color: #aaa;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--yellow);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .cta-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- navbar tetap -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-industry"></i> 
+                <span>NEZO <span style="color: var(--yellow);">FACTORY</span></span>
+            </div>
+            <div class="nav-links">
+                <a class="nav-link" data-page="beranda">Beranda</a>
+                <a class="nav-link" data-page="katalog">Katalog</a>
+                <a class="nav-link" data-page="caraorder">Cara order</a>
+                <a class="nav-link" data-page="promo">Promo</a>
+            </div>
+            <button class="btn-wa-header" id="headerWaBtn">
+                <i class="fab fa-whatsapp"></i> Konsultasi via WhatsApp
+            </button>
+        </div>
+    </header>
+
+    <!-- breadcrumb (dinamis via js) -->
+    <div class="container" style="padding-top: 1rem; padding-bottom: 0;">
+        <div class="breadcrumb" id="breadcrumb">
+            <a data-page="beranda">Beranda</a> <i class="fas fa-chevron-right" style="color:#444;"></i>
+            <span id="breadcrumb-current">Beranda</span>
+        </div>
+    </div>
+
+    <!-- container konten utama yang akan diisi oleh javascript -->
+    <main id="main-content" class="container" style="padding-top: 0.5rem; padding-bottom: 3rem;">
+        <!-- konten awal (beranda) akan di-render via js -->
+    </main>
+
+    <!-- footer tetap -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 NEZO FACTORY — Bukan pabrik biasa, mitra eksklusif tim Anda. <br> Kebijakan privasi · Syarat dan ketentuan</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // ---- data konten untuk setiap halaman (dalam bentuk fungsi yang mengembalikan HTML string) ----
+            const pages = {
+                beranda: function() {
+                    return `
+                        <!-- Hero section -->
+                        <section class="hero" style="padding: 2rem 0 3rem;">
+                            <div class="hero-grid">
+                                <div class="hero-left">
+                                    <h1>Bukan Sekadar Jersey. <br><span class="yellow-highlight">Eksklusivitas Industrial</span> untuk Tim Anda.</h1>
+                                    <p class="hero-sub">Dari diskusi hingga pengiriman, setiap jahitan dirancang khusus untuk identitas tim Anda. Rasakan proses produksi pabrik modern yang transparan.</p>
+                                    <div class="stats-inline">
+                                        <div class="stat-item"><span class="stat-number">4000+</span><span class="stat-label">Jersey Produksi</span></div>
+                                        <div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Made-to-Order</span></div>
+                                        <div class="stat-item"><span class="stat-number">24+</span><span class="stat-label">Tim Bekerja Sama</span></div>
+                                    </div>
+                                    <div class="btn-group">
+                                        <a href="#" class="btn btn-primary" id="heroWaBtn"><i class="fab fa-whatsapp" style="margin-right: 8px;"></i>Konsultasi Sekarang</a>
+                                        <a href="#" class="btn btn-outline" data-page="caraorder">Lihat Alur Proses</a>
+                                    </div>
+                                </div>
+                                <div class="hero-visual"></div>
+                            </div>
+                        </section>
+                        <!-- Social proof -->
+                        <section class="social-proof" style="background-color: #111; padding: 3rem; border-radius: 48px; margin: 2rem 0;">
+                            <div class="testi">“Prosesnya jelas, hasilnya premium. Cocok untuk tim yang ingin tampil beda.”</div>
+                            <div class="testi-author">— Bewok, Kapten Jaha Futsal</div>
+                            <div class="client-logos"><span>JAHA FUTSALACADEMY</span><span>LABUAN PUTRA ACADEMY</span><span>PSM ACADEMY</span><span>GEMAR FOOTBALL</span></div>
+                            <div style="text-align: center; margin-top: 3rem; color: var(--yellow); font-size: 2rem; font-weight: 700;">4000+ <span style="color:#666; font-size: 1.2rem;">jersey crafted</span></div>
+                        </section>
+                        <!-- Alur Nezo Factory -->
+                        <section class="process" style="padding: 3rem 0;">
+                            <h2 class="section-title">Alur <span style="color: var(--yellow);">Nezo Factory:</span> Desain Sampai Jadi</h2>
+                            <p class="section-sub">Kami tidak menjual stok. Kami mewujudkan ide Anda. Ini adalah peta perjalanan menuju jersey tim impian Anda.</p>
+                            <div class="timeline">
+                                <div class="timeline-step"><i class="fas fa-comment-dots"></i><h3>Diskusi & Briefing</h3><p>Kami mendengarkan kebutuhan dan konsep tim Anda.</p></div>
+                                <div class="timeline-step"><i class="fas fa-pen-fancy"></i><h3>Desain Eksklusif</h3><p>Tim desain membuat mockup khusus untuk Anda.</p></div>
+                                <div class="timeline-step"><i class="fas fa-check-double"></i><h3>Revisi & Konfirmasi</h3><p>Review detail, bahan, dan ukuran hingga sempurna.</p></div>
+                                <div class="timeline-step"><i class="fas fa-robot"></i><h3>Produksi Terkontrol</h3><p>Jersey diproduksi dengan standar pabrik modern.</p></div>
+                                <div class="timeline-step"><i class="fas fa-truck"></i><h3>Pengiriman Tepat Waktu</h3><p>Packing rapi dan siap melaju ke lokasi Anda.</p></div>
+                            </div>
+                        </section>
+                        <!-- Galeri Dampak -->
+                        <section class="portfolio" style="padding: 3rem 0;">
+                            <h2 class="section-title">Portofolio <span style="color: var(--yellow);">Tim Tangguh</span></h2>
+                            <p class="section-sub">Close-up detail dan tantangan desain yang kami selesaikan.</p>
+                            <div class="gallery-grid">
+                                <div class="gallery-item" style="background-image: linear-gradient(0deg, #0f0f0f, #2e2e2e);"><div class="overlay"><h4>⚡ Jersey Adaptif Futsal XYZ</h4><p>material dry-fit + panel mesh, sablon reflektor.</p></div></div>
+                                <div class="gallery-item" style="background-image: linear-gradient(0deg, #1a1a1a, #3a3a3a);"><div class="overlay"><h4>🧵 Detail Kerah & Rib</h4><p>Kombinasi kuning aksen, jahitan ganda untuk kekuatan.</p></div></div>
+                                <div class="gallery-item" style="background-image: linear-gradient(0deg, #1f1f1f, #3f3f3f);"><div class="overlay"><h4>🏆 Tim Sepakbola Garuda</h4><p>Jersey game dengan woven label dan nomor custom.</p></div></div>
+                            </div>
+                        </section>
+                        <!-- Final CTA -->
+                        <section class="final-cta" style="padding: 3rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                            <div class="cta-left">
+                                <h2>Siap Memulai Produksi? <br><span style="color: var(--yellow);">Tim Siap Konsultasi.</span></h2>
+                                <p>Jangan buang waktu dengan katalog. Dapatkan jersey yang memang didesain untuk tim Anda. Klik tombol di bawah untuk bicara langsung dengan tim produksi kami.</p>
+                                <button class="btn-wa-giant" id="ctaWaBtn"><i class="fab fa-whatsapp"></i> Hubungi Tim Produksi via WhatsApp</button>
+                            </div>
+                            <div class="contact-meta">
+                                <p><i class="fas fa-envelope"></i> nezofactorybandung@gmail</p>
+                                <p><i class="fas fa-clock"></i> Senin – Sabtu | 08.00 – 20.00 WIB</p>
+                                <p><i class="fas fa-map-pin"></i> Cikuda, Cibiru, Bandung</p>
+                                <p style="margin-top: 2rem; border-top: 1px solid #333; padding-top: 1.5rem;"><i class="fas fa-industry"></i> Nezo Factory – pabrik modern, proses transparan</p>
+                            </div>
+                        </section>
+                    `;
+                },
+                katalog: function() {
+                    return `
+                        <div class="catalog-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid var(--yellow); padding-bottom: 1.5rem;">
+                            <h1 style="font-size: 3rem;">KATALOG <span style="color:var(--yellow);">NEZO FACTORY</span></h1>
+                            <div class="wa-summary"><i class="fab fa-whatsapp"></i> Semua made-to-order · konsultasi via WA</div>
+                        </div>
+                        <div class="category-tabs">
+                            <button class="tab-btn active" data-tab="sepakbola"><i class="fas fa-futbol"></i> Sepak Bola</button>
+                            <button class="tab-btn" data-tab="futsal"><i class="fas fa-futsal"></i> Futsal</button>
+                            <button class="tab-btn" data-tab="running"><i class="fas fa-running"></i> Running</button>
+                            <button class="tab-btn" data-tab="volley"><i class="fas fa-volleyball-ball"></i> Volley</button>
+                        </div>
+                        <div id="sepakbola" class="tab-pane active-tab">
+                            <div class="product-grid">
+                                <div class="product-card"><div class="product-image img-pattern-1"><span class="photo-badge">5 foto</span></div><div class="product-content"><div class="product-title">Striker Elite</div><div class="product-category">Sepak Bola</div><div class="product-description">Jersey game ringan, anti lembab, aksen kuning.</div><div class="size-chart"><div class="size-item"><span class="size-label">S</span>68</div><div class="size-item"><span class="size-label">M</span>72</div><div class="size-item"><span class="size-label">L</span>76</div><div class="size-item"><span class="size-label">XL</span>80</div></div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a></div></div>
+                                <div class="product-card"><div class="product-image img-pattern-2"><span class="photo-badge">5 foto</span></div><div class="product-content"><div class="product-title">Predator Strike</div><div class="product-category">Sepak Bola</div><div class="product-description">Dry-fit super breathable, panel ventilasi.</div><div class="size-chart"><div class="size-item"><span class="size-label">S</span>69</div><div class="size-item"><span class="size-label">M</span>73</div><div class="size-item"><span class="size-label">L</span>77</div><div class="size-item"><span class="size-label">XL</span>81</div></div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a></div></div>
+                                <div class="product-card"><div class="product-image img-pattern-3"><span class="photo-badge">5 foto</span></div><div class="product-content"><div class="product-title">Midfield Master</div><div class="product-category">Sepak Bola</div><div class="product-description">Woven label, flatlock, desain elegan.</div><div class="size-chart"><div class="size-item"><span class="size-label">S</span>68</div><div class="size-item"><span class="size-label">M</span>72</div><div class="size-item"><span class="size-label">L</span>76</div><div class="size-item"><span class="size-label">XL</span>80</div></div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a></div></div>
+                                <div class="product-card"><div class="product-image img-pattern-4"><span class="photo-badge">5 foto</span></div><div class="product-content"><div class="product-title">Goalkeeper Pro</div><div class="product-category">Sepak Bola</div><div class="product-description">Padding siku, elastis, mesh punggung.</div><div class="size-chart"><div class="size-item"><span class="size-label">M</span>74</div><div class="size-item"><span class="size-label">L</span>78</div><div class="size-item"><span class="size-label">XL</span>82</div></div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a></div></div>
+                            </div>
+                        </div>
+                        <div id="futsal" class="tab-pane">
+                            <div class="product-grid">
+                                <div class="product-card"><div class="product-image img-pattern-6"></div><div class="product-content"><div class="product-title">Futsal Pro 001</div><div class="product-category">Futsal</div><div class="product-description">Slim fit, dry-fit ringan, sablon elastis.</div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan</a></div></div>
+                                <div class="product-card"><div class="product-image img-pattern-7"></div><div class="product-content"><div class="product-title">Control Futsal</div><div class="product-category">Futsal</div><div class="product-description">Tebal tapi adem, rib lengan.</div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan</a></div></div>
+                            </div>
+                        </div>
+                        <div id="running" class="tab-pane">
+                            <div class="product-grid">
+                                <div class="product-card"><div class="product-image img-pattern-1"></div><div class="product-content"><div class="product-title">Aerofast Singlet</div><div class="product-category">Running</div><div class="product-description">Ultra-ringan, reflektif.</div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan</a></div></div>
+                            </div>
+                        </div>
+                        <div id="volley" class="tab-pane">
+                            <div class="product-grid">
+                                <div class="product-card"><div class="product-image img-pattern-8"></div><div class="product-content"><div class="product-title">Spike Pro</div><div class="product-category">Volley</div><div class="product-description">Jahitan fleksibel, gerak bebas.</div><a href="#" class="btn-wa-card"><i class="fab fa-whatsapp"></i> Pesan</a></div></div>
+                            </div>
+                        </div>
+                        <div style="text-align:center; margin-top:3rem; color:#777;">© Nezo Factory · industrial exclusive</div>
+                    `;
+                },
+                caraorder: function() {
+                    return `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h1 style="font-size: 2.8rem;">CARA ORDER <span style="color:var(--yellow);">NEZO FACTORY</span></h1>
+                        </div>
+                        <div class="intro-card" style="background:#1a1a1a; border-radius:32px; padding:2.5rem; margin-bottom:3rem;">
+                            <h2 style="color:var(--yellow);">Dari ide hingga jersey jadi, kami dampingi.</h2>
+                            <p style="color:#bbb;">Nezo Factory tidak melayani pembelian stok jadi. Setiap jersey dibuat khusus (made-to-order) melalui proses konsultasi, desain, produksi terkontrol.</p>
+                        </div>
+                        <div class="steps-container">
+                            <div class="step-item"><div class="step-number">1</div><div class="step-content"><h3>Konsultasi & Briefing</h3><p>Hubungi tim via WhatsApp, ceritakan kebutuhan tim.</p></div><div class="step-icon"><i class="fas fa-comments"></i></div></div>
+                            <div class="step-item"><div class="step-number">2</div><div class="step-content"><h3>Desain Eksklusif & Mockup</h3><p>Tim desain membuat 2 alternatif desain, revisi 3x.</p></div><div class="step-icon"><i class="fas fa-pen-ruler"></i></div></div>
+                            <div class="step-item"><div class="step-number">3</div><div class="step-content"><h3>Konfirmasi Bahan & Ukuran</h3><p>Pilih bahan, tentukan size chart berdasarkan data tim.</p></div><div class="step-icon"><i class="fas fa-ruler"></i></div></div>
+                            <div class="step-item"><div class="step-number">4</div><div class="step-content"><h3>Produksi Terkontrol</h3><p>Jersey masuk produksi, quality control ketat, 10-14 hari.</p></div><div class="step-icon"><i class="fas fa-gear"></i></div></div>
+                            <div class="step-item"><div class="step-number">5</div><div class="step-content"><h3>Pengiriman & Packing</h3><p>Dikemas rapi dalam box, nomor resi dikirim.</p></div><div class="step-icon"><i class="fas fa-truck-fast"></i></div></div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-card"><i class="fas fa-credit-card"></i><h4>Pembayaran</h4><ul><li>Transfer BCA/Mandiri/BSI</li><li>Dana/OVO/GoPay</li><li>DP 50%</li></ul></div>
+                            <div class="info-card"><i class="fas fa-clipboard-list"></i><h4>Yang Perlu Disiapkan</h4><ul><li>Logo tim (vektor/PNG)</li><li>Nama & nomor</li><li>Daftar ukuran</li></ul></div>
+                            <div class="info-card"><i class="fas fa-clock"></i><h4>Estimasi Waktu</h4><ul><li>Desain: 2-3 hari</li><li>Produksi: 10-14 hari</li><li>Pengiriman: 1-3 hari</li></ul></div>
+                        </div>
+                        <div style="background:#1b1b1b; border-radius:30px; padding:2rem; margin:2rem 0; border-left: 8px solid var(--yellow);">
+                            <p><i class="fas fa-industry" style="color:var(--yellow); font-size:2rem; vertical-align:middle;"></i> Nezo Factory tidak menerima cancel setelah produksi berjalan. Setiap jersey dibuat khusus untuk tim Anda.</p>
+                        </div>
+                        <div style="text-align:center; margin-top:3rem;">
+                            <a href="#" class="btn-wa-giant" id="orderWaBtn"><i class="fab fa-whatsapp"></i> Konsultasi via WhatsApp</a>
+                        </div>
+                    `;
+                },
+                promo: function() {
+                    return `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom:2rem;">
+                            <h1 style="font-size:2.8rem;">PROMO TIM <span style="color:var(--yellow);">NEZO FACTORY</span></h1>
+                            <div class="badge-minimum" style="background:#1f1f1f; border:1px solid var(--yellow); border-radius:60px; padding:0.7rem 2rem;"><i class="fas fa-people-group"></i> MIN. ORDER 1 JERSEY</div>
+                        </div>
+                        <div class="hero-promo" style="background:linear-gradient(145deg,#1b1b1b,#0f0f0f); border-radius:48px; padding:3rem; margin:2rem 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                            <div><h2 style="font-size:2.5rem;">Bikin jersey tim makin <span style="color:var(--yellow);">berkarakter</span></h2><p style="color:#bbb;">Minimal pembelian 12 jersey. Diskon progresif, desain eksklusif.</p><a href="#" class="btn-wa-giant" style="padding:1rem 2.5rem; font-size:1.2rem;"><i class="fab fa-whatsapp"></i> Klaim Promo</a></div>
+                            <div style="background:#00000040; backdrop-filter:blur(8px); padding:1.8rem 2.5rem; border-radius:60px; border:1px solid var(--yellow);"><span class="from" style="color:#ccc;">mulai dari</span><div class="price" style="font-size:3.2rem; font-weight:800; color:var(--yellow);">135k <small style="color:#aaa;">/pcs</small></div></div>
+                        </div>
+                        <h2 style="font-size:2rem; margin:3rem 0 2rem;"><i class="fas fa-tags" style="color:var(--yellow);"></i> Paket Spesial Tim</h2>
+                        <div class="promo-grid">
+                            <div class="promo-card"><div class="badge">POPULER</div><div class="promo-icon"><i class="fas fa-people-arrows"></i></div><h3>Paket 12-20</h3><div class="price-tag">Rp 135.000 <small>/pcs</small></div><ul><li><i class="fas fa-check"></i> Desain 2 alternatif</li><li><i class="fas fa-check"></i> Nama & angka gratis</li><li><i class="fas fa-check"></i> Gratis 1 jersey</li></ul><a href="#" class="btn-wa-card">Ambil Paket</a></div>
+                            <div class="promo-card"><div class="promo-icon"><i class="fas fa-people-group"></i></div><h3>Paket 21-35</h3><div class="price-tag">Rp 125.000 <small>/pcs</small></div><ul><li><i class="fas fa-check"></i> Desain 3 alternatif</li><li><i class="fas fa-check"></i> 2x revisi</li><li><i class="fas fa-check"></i> Gratis 2 jersey + ball</li></ul><a href="#" class="btn-wa-card">Ambil Paket</a></div>
+                            <div class="promo-card"><div class="promo-icon"><i class="fas fa-user-group"></i></div><h3>Paket 36+</h3><div class="price-tag">Rp 115.000 <small>/pcs</small></div><ul><li><i class="fas fa-check"></i> Desain unlimited</li><li><i class="fas fa-check"></i> Revisi unlimited</li><li><i class="fas fa-check"></i> Gratis 3 jersey + ball + tas</li></ul><a href="#" class="btn-wa-card">Ambil Paket</a></div>
+                        </div>
+                        <!-- kalkulator -->
+                        <div class="calculator">
+                            <div style="display:flex; align-items:center; justify-content:space-between;"><div class="calc-title"><i class="fas fa-calculator"></i><h3>Simulasi Harga Jersey</h3></div><button class="btn-calc-reset" id="resetCalcBtn"><i class="fas fa-undo-alt"></i> Reset</button></div>
+                            <div class="calc-row"><div class="calc-input"><label>Jumlah jersey (min. 1)</label><input type="number" id="jumlahInput" value="12" min="1"></div><div class="calc-input"><label>Harga per pcs (Rp)</label><input type="number" id="hargaPerPcsInput" value="135000" min="0" step="1000"></div></div>
+                            <div class="calc-row"><div class="calc-result"><div class="label">Total harga</div><div class="value" id="totalHargaDisplay">Rp 1.620.000</div></div><div style="flex:1;"><i class="fas fa-info-circle" style="color:var(--yellow);"></i> <span style="color:#aaa;">estimasi, belum termasuk bonus</span></div></div>
+                        </div>
+                        <div style="background:#1b1b1b; border-radius:40px; padding:2.5rem; text-align:center; margin:3rem 0;"><h3 style="font-size:2rem;">Dapatkan penawaran terbaik untuk tim Anda</h3><a href="#" class="btn-wa-giant" style="margin-top:1.5rem;"><i class="fab fa-whatsapp"></i> Chat Sales Tim</a></div>
+                    `;
+                }
+            };
+
+            // ---- router & render ----
+            const mainContent = document.getElementById('main-content');
+            const breadcrumbSpan = document.getElementById('breadcrumb-current');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const headerWaBtn = document.getElementById('headerWaBtn');
+
+            function renderPage(pageId) {
+                mainContent.innerHTML = pages[pageId] ? pages[pageId]() : pages.beranda();
+                breadcrumbSpan.innerText = pageId === 'beranda' ? 'Beranda' : (pageId === 'katalog' ? 'Katalog' : (pageId === 'caraorder' ? 'Cara Order' : 'Promo'));
+                
+                // highlight active nav
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageId) link.classList.add('active');
+                });
+
+                // re-attach tab events jika di halaman katalog
+                if (pageId === 'katalog') {
+                    const tabs = document.querySelectorAll('.tab-btn');
+                    const panes = document.querySelectorAll('.tab-pane');
+                    tabs.forEach(btn => {
+                        btn.addEventListener('click', function(e) {
+                            const tabId = this.dataset.tab;
+                            tabs.forEach(b => b.classList.remove('active'));
+                            this.classList.add('active');
+                            panes.forEach(p => p.classList.remove('active-tab'));
+                            document.getElementById(tabId).classList.add('active-tab');
+                        });
+                    });
+                }
+
+                // attach calculator events jika di promo
+                if (pageId === 'promo') {
+                    const jumlahInput = document.getElementById('jumlahInput');
+                    const hargaInput = document.getElementById('hargaPerPcsInput');
+                    const totalDisplay = document.getElementById('totalHargaDisplay');
+                    const resetBtn = document.getElementById('resetCalcBtn');
+
+                    function updateTotal() {
+                        let qty = parseInt(jumlahInput.value) || 1;
+                        if (qty < 1) qty = 1;
+                        jumlahInput.value = qty;
+                        let harga = parseFloat(hargaInput.value) || 0;
+                        if (harga < 0) harga = 0;
+                        hargaInput.value = Math.round(harga);
+                        totalDisplay.innerText = 'Rp ' + (qty * harga).toLocaleString('id-ID');
+                    }
+                    if (jumlahInput) jumlahInput.addEventListener('input', updateTotal);
+                    if (hargaInput) hargaInput.addEventListener('input', updateTotal);
+                    if (resetBtn) resetBtn.addEventListener('click', function() {
+                        jumlahInput.value = 12;
+                        hargaInput.value = 135000;
+                        updateTotal();
+                    });
+                    updateTotal();
+                }
+            }
+
+            // event listener navigasi
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.dataset.page;
+                    renderPage(page);
+                    window.scrollTo(0, 0);
+                });
+            });
+
+            // breadcrumb click
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('breadcrumb') || e.target.closest('a[data-page]')) {
+                    const link = e.target.closest('a[data-page]');
+                    if (link) {
+                        e.preventDefault();
+                        const page = link.dataset.page;
+                        renderPage(page);
+                        window.scrollTo(0, 0);
+                    }
+                }
+            });
+
+            // handle tombol WA (global)
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.btn-wa-header, .btn-wa-giant, .btn-wa-card, #heroWaBtn, #ctaWaBtn, #orderWaBtn')) {
+                    e.preventDefault();
+                    window.open('https://wa.me/6281234567890?text=Halo%20Nezo%20Factory%2C%20saya%20tertarik%20dengan%20jersey%20tim.', '_blank');
+                }
+            });
+
+            // inisialisasi halaman pertama
+            renderPage('beranda');
+        })();
+    </script>
+</body>
+</html>
